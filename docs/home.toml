@@ -12,7 +12,7 @@ text = "Enforces Sitemaps 0.9 limits (`50_000` entries, `50 MiB` uncompressed XM
 
 [[feature]]
 title = "Localized hreflang alternates"
-text = "Attach `AlternateLink` entries checked against RFC 5646 syntax (including grandfathered tags and `x-default`), adding `xmlns:xhtml` only when alternates are present."
+text = "Attach `AlternateLink` entries checked against RFC 5646 syntax (including grandfathered tags and `x-default`), adding `xmlns:xhtml` only when alternates are present (strict XSD validation of extended output requires an XHTML element declaration alongside `sitemap.xsd`)."
 
 [[feature]]
 title = "Zero-dependency core plus Laravel adapter"
