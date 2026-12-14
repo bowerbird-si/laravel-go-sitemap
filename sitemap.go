@@ -159,7 +159,9 @@ func (s *Sitemap) Add(entry URL) *Sitemap {
 	return s
 }
 
-// URLs returns a shallow copy of the page entries in insertion order.
+// URLs returns a shallow copy of the outer slice of page entries in insertion
+// order; nested Alternates slices and LastMod/Priority pointers remain shared
+// with s. Use [Sitemap.Clone] for independent deep copies.
 func (s *Sitemap) URLs() []URL {
 	if s == nil {
 		return nil
@@ -233,7 +235,9 @@ func (idx *Index) Add(entry IndexEntry) *Index {
 	return idx
 }
 
-// Entries returns a shallow copy of the sitemap entries in insertion order.
+// Entries returns a shallow copy of the outer slice of sitemap entries in
+// insertion order; nested LastMod pointers remain shared with idx. Use
+// [Index.Clone] for independent deep copies.
 func (idx *Index) Entries() []IndexEntry {
 	if idx == nil {
 		return nil

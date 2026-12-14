@@ -96,8 +96,7 @@ func LastModFromUnix(secs int64) (LastMod, error) {
 // precision, truncating sub-second components. Times outside years 0001..9999
 // UTC return [ErrInvalidLastMod].
 func LastModFromTime(t time.Time) (LastMod, error) {
-	u := t.UTC()
-	return LastModFromYMDHMSUTC(u.Year(), int(u.Month()), u.Day(), u.Hour(), u.Minute(), u.Second())
+	return LastModFromUnix(t.UTC().Unix())
 }
 
 // ParseLastMod validates and preserves a Sitemaps 0.9 XSD-compatible W3C

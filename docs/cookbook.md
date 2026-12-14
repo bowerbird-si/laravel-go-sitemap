@@ -4,7 +4,7 @@ Add localized `xhtml:link` alternates, split large URL sets across an `Index`, p
 
 ## Add localized `hreflang` alternates
 
-Attach `sitemap.AlternateLink` entries to any `sitemap.URL`. The renderer adds `xmlns:xhtml="http://www.w3.org/1999/xhtml"` automatically only when at least one alternate is present, and checks every `Hreflang` against RFC 5646 syntax (including grandfathered tags, duplicate variant/singleton checks, and `"x-default"`).
+Attach `sitemap.AlternateLink` entries to any `sitemap.URL`. The renderer adds `xmlns:xhtml="http://www.w3.org/1999/xhtml"` automatically only when at least one alternate is present, and checks every `Hreflang` against RFC 5646 syntax (including grandfathered tags, duplicate variant/singleton checks, and `"x-default"`). Because the base Sitemaps 0.9 XSD uses a strict wildcard (`processContents="strict"`), strict XSD validation of sitemaps containing `xhtml:link` requires providing an XHTML element declaration alongside `sitemap.xsd`.
 
 ```go
 package sitemap_test

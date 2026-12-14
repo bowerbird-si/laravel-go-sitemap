@@ -1,5 +1,5 @@
 tagline = "XML Sitemap and Sitemap Index (Sitemaps 0.9) builder for Laravel for Go."
-lead = "Build Sitemaps 0.9 schema-compatible `<urlset>` and `<sitemapindex>` XML documents with XSD-valid `<lastmod>`, RFC 5646 `hreflang` alternates, protocol limit checks, and Laravel for Go HTTP responses."
+lead = "Build Sitemaps 0.9 `<urlset>` and `<sitemapindex>` XML documents with XSD-valid `<lastmod>`, optional Google-format `xhtml:link` `hreflang` alternates, protocol limit checks, and Laravel for Go HTTP responses."
 install = "go get github.com/bowerbird-si/laravel-go-sitemap"
 
 [[feature]]

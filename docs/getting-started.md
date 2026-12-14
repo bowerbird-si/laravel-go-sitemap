@@ -14,7 +14,7 @@ The root `sitemap` package uses only the Go standard library. Import `github.com
 
 ## Build a sitemap and sitemap index
 
-The [quick-start example](../example_test.go) creates a `Sitemap` with `LastMod`, `ChangeFreq`, `Priority`, and `AlternateLink`, builds an `Index`, and renders both XML documents. Both documents require at least one entry to satisfy the Sitemaps 0.9 schemas.
+The [quick-start example](../example_test.go) creates a `Sitemap` with `LastMod`, `ChangeFreq`, `Priority`, and `AlternateLink`, builds an `Index`, and renders both XML documents. Both documents require at least one entry to satisfy the Sitemaps 0.9 schemas. Base `<urlset>` and `<sitemapindex>` output validates directly against the official Sitemaps 0.9 XSD; sitemaps with `AlternateLink` (`xhtml:link`) follow Google's localized-versions extension and require an XHTML element declaration alongside the base Sitemaps 0.9 XSD for strict XSD validation.
 
 Per the [Sitemaps 0.9 protocol](https://www.sitemaps.org/protocol.html), all `<loc>` URLs in a sitemap must share the host and scheme where the sitemap is served (and stay within the directory path of the sitemap file), and a sitemap index must list sitemaps on the same host. `RenderXML` validates URL syntax and length; callers enforce host and path-scope rules for their serving location.
 

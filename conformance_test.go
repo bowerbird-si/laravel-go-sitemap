@@ -461,9 +461,12 @@ func TestLastModXSDSubsetUnixSecondsAndTime(t *testing.T) {
 			t.Fatalf("LastModFromTime(%d) = %q, %v", tc.secs, fromTime.String(), err)
 		}
 	}
-	for _, secs := range []int64{math.MinInt64, -62_135_596_801, 253_402_300_800, math.MaxInt64} {
+	for _, secs := range []int64{math.MinInt64, -62_135_596_801, 253_402_300_800, 135_536_077_748_188_800, math.MaxInt64} {
 		if _, err := sitemap.LastModFromUnix(secs); !errors.Is(err, sitemap.ErrInvalidLastMod) {
 			t.Fatalf("accepted out-of-range Unix secs %d", secs)
+		}
+		if _, err := sitemap.LastModFromTime(time.Unix(secs, 0).UTC()); !errors.Is(err, sitemap.ErrInvalidLastMod) {
+			t.Fatalf("LastModFromTime accepted out-of-range Unix secs %d", secs)
 		}
 	}
 
@@ -659,5 +662,49 @@ func TestBothDocumentsEnforceExactByteLimit(t *testing.T) {
 	idx.Add(sitemap.NewIndexEntry(entryTail + "a"))
 	if _, err := idx.RenderXML(); !errors.Is(err, sitemap.ErrTooLarge) {
 		t.Fatalf("over-limit index: got %v, want ErrTooLarge", err)
+	}
+}
+
+func TestCloneIsolatesNestedFields(t *testing.T) {
+	lm1, err := sitemap.LastModFromYMD(2026, 12, 14)
+	if err != nil {
+		t.Fatal(err)
+	}
+	lm2, err := sitemap.LastModFromYMD(2026, 12, 15)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	orig := sitemap.New().Add(
+		sitemap.NewURL(homeURL).
+			WithLastMod(lm1).
+			WithPriority(0.5).
+			WithAlternate(sitemap.NewAlternateLink("fr", "https://example.com/fr")),
+	)
+	cloned := orig.Clone()
+	clonedURLs := cloned.URLs()
+	*clonedURLs[0].LastMod = lm2
+	*clonedURLs[0].Priority = 0.9
+	clonedURLs[0].Alternates[0] = sitemap.NewAlternateLink("de", "https://example.com/de")
+
+	origXML, err := orig.RenderXML()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(origXML, "<lastmod>2026-12-14</lastmod>") ||
+		!strings.Contains(origXML, "<priority>0.5</priority>") ||
+		!strings.Contains(origXML, `hreflang="fr"`) {
+		t.Fatalf("mutating clone affected original sitemap:\n%s", origXML)
+	}
+
+	origIdx := sitemap.NewIndex().Add(sitemap.NewIndexEntry(homeURL).WithLastMod(lm1))
+	clonedIdx := origIdx.Clone()
+	*clonedIdx.Entries()[0].LastMod = lm2
+	origIdxXML, err := origIdx.RenderXML()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(origIdxXML, "<lastmod>2026-12-14</lastmod>") {
+		t.Fatalf("mutating clone affected original index:\n%s", origIdxXML)
 	}
 }

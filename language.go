@@ -1,7 +1,6 @@
 package sitemap
 
 import (
-	"slices"
 	"strings"
 	"unicode/utf8"
 )
@@ -73,26 +72,32 @@ func validHreflang(tag string) bool {
 		i++
 	}
 
-	var seenVariants []string
+	var seenVariants map[string]struct{}
 	for i < len(parts) && isVariantSubtag(parts[i]) {
 		lower := toASCIILowerString(parts[i])
-		if slices.Contains(seenVariants, lower) {
+		if seenVariants == nil {
+			seenVariants = make(map[string]struct{})
+		}
+		if _, dup := seenVariants[lower]; dup {
 			return false
 		}
-		seenVariants = append(seenVariants, lower)
+		seenVariants[lower] = struct{}{}
 		i++
 	}
 
-	var seenSingletons []byte
+	var seenSingletons map[byte]struct{}
 	for i < len(parts) && len(parts[i]) == 1 && isASCIIAlnum(parts[i][0]) {
 		singleton := toASCIILower(parts[i][0])
 		if singleton == 'x' {
 			return validPrivateUse(parts[i+1:])
 		}
-		if slices.Contains(seenSingletons, singleton) {
+		if seenSingletons == nil {
+			seenSingletons = make(map[byte]struct{})
+		}
+		if _, dup := seenSingletons[singleton]; dup {
 			return false
 		}
-		seenSingletons = append(seenSingletons, singleton)
+		seenSingletons[singleton] = struct{}{}
 		i++
 		extCount := 0
 		for i < len(parts) && len(parts[i]) >= 2 && len(parts[i]) <= 8 && allASCIIAlnum(parts[i]) {
