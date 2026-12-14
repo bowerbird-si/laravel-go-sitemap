@@ -4,13 +4,13 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-go-sitemap/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-go-sitemap/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://github.com/bowerbird-si/laravel-go-sitemap/blob/main/docs/index.md) [![Go 1.27](https://img.shields.io/badge/Go-1.27-blue?style=flat&logo=go)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
 <!-- /kit:badges -->
 
-XML Sitemap and Sitemap Index (Sitemaps 0.9) builder and HTTP responses for Laravel for Go.
+XML Sitemap and Sitemap Index (Sitemaps 0.9) builder and HTTP responses for Laravel for Go. Build Sitemaps 0.9 `<urlset>` and `<sitemapindex>` XML documents with XSD-compatible `<lastmod>`, `hreflang` alternates (`xmlns:xhtml`, added only when alternates are present), and protocol limit checks. Callers are responsible for ensuring `<loc>` URLs belong to the sitemap's serving host and path scope as required by the Sitemaps 0.9 protocol.
 
-**Status:** in development, not released yet.
+The root `sitemap` package uses only the Go standard library and builds on 32-bit `GOARCH=386`. The `laravelsitemap` subpackage returns Laravel for Go v0.3.0 `*web.Response` values.
 
 ## Quick start
 
-```sh
+```shellscript
 go get github.com/bowerbird-si/laravel-go-sitemap
 ```
 
@@ -19,36 +19,66 @@ package sitemap_test
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/bowerbird-si/laravel-go-sitemap"
 )
 
 // The quick start: the README shows this example, and CI runs it.
 func Example() {
-	fmt.Println(sitemap.Version != "")
-	// Output: true
+	lastmod, err := sitemap.LastModFromYMD(2026, 12, 14)
+	if err != nil {
+		panic(err)
+	}
+	doc := sitemap.New().Add(
+		sitemap.NewURL("https://example.com/posts").
+			WithLastMod(lastmod).
+			WithChangeFreq(sitemap.ChangeFreqWeekly).
+			WithPriority(0.5).
+			WithAlternate(sitemap.NewAlternateLink("fr", "https://example.com/fr/posts")),
+	)
+	index := sitemap.NewIndex().Add(
+		sitemap.NewIndexEntry("https://example.com/sitemap-posts.xml").WithLastMod(lastmod),
+	)
+
+	sitemapXML, err := doc.RenderXML()
+	if err != nil {
+		panic(err)
+	}
+	indexXML, err := index.RenderXML()
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(strings.Contains(sitemapXML, "<urlset"), strings.Contains(indexXML, "<sitemapindex"))
+	// Output:
+	// true true
 }
 ```
 
-The same code is in [`example_test.go`](example_test.go); CI compiles it, and runs it when it has an `// Output:` line.
+The same code is in [`example_test.go`](example_test.go); CI compiles and runs it. See [`laravelsitemap/example_test.go`](laravelsitemap/example_test.go) for mounting `/sitemap.xml` and `/sitemap-posts.xml` routes in Laravel for Go.
 
 ## Installation and configuration
 
-See the [guide](https://github.com/bowerbird-si/laravel-go-sitemap/blob/main/docs/index.md).
+Import `github.com/bowerbird-si/laravel-go-sitemap` for standalone XML rendering, or add `github.com/bowerbird-si/laravel-go-sitemap/laravelsitemap` for `Response`, `ResponseWithCacheControl`, `IndexResponse`, and `IndexResponseWithCacheControl`.
+
+Read [Getting started](docs/getting-started.md), the [cookbook](docs/cookbook.md), [troubleshooting](docs/troubleshooting.md), and [differences from the Rust package](docs/differences-from-rust.md).
 
 ## Compatibility
 
 <!-- kit:compatibility -->
 | Module | Framework | Lowest supported | Latest tested | Go |
 | --- | --- | --- | --- | --- |
-| `github.com/bowerbird-si/laravel-go-sitemap` | none | — | — | 1.27 |
+| `github.com/bowerbird-si/laravel-go-sitemap` | `go.laravel.com` v0.3.0 | v0.3.0 | v0.3.0 | 1.27 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-2 tests (counted by `kit readme`)
+18 tests (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
+## Related packages
+
+- [`laravel-rust-sitemap`](https://github.com/bowerbird-si/laravel-rust-sitemap): the Rust version of this package.
 <!-- /kit:related -->
 
 ## Contributing
@@ -60,7 +90,7 @@ sure, open an issue first.
 
 ## Credits
 
-Built for Laravel for Go.
+Implements the [Sitemaps 0.9 XML protocol](https://www.sitemaps.org/protocol.html) and [W3C Datetime](https://www.w3.org/TR/NOTE-datetime) formatting for [Laravel for Go](https://github.com/laravel/go-framework).
 
 ## Status and licence
 

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://example.com/café?tag=one&amp;tag=two&apos;s</loc>
+    <lastmod>2024-02-29T05:30:45.123+01:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://example.test/fr?tag=one&amp;tag=two&apos;s"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/"/>
+  </url>
+  <url>
+    <loc>https://example.com/</loc>
+  </url>
+</urlset>
