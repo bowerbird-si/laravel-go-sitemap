@@ -1,6 +1,6 @@
 # Differences from the Rust package
 
-`laravel-go-sitemap` mirrors [`laravel-rust-sitemap`](https://oss.bowerbird.si/sitemap/) v0.1.0 with idiomatic Go naming, error sentinels, and package layout. Three committed golden fixtures match the Rust twin byte-for-byte; intentional Go differences and shared validator limits are listed below.
+`laravel-go-sitemap` mirrors [`laravel-rust-sitemap`](https://github.com/bowerbird-si/laravel-rust-sitemap) v0.1.0 with idiomatic Go naming, error sentinels, and package layout. Three committed golden fixtures match the Rust twin byte-for-byte; intentional Go differences and shared validator limits are listed below.
 
 ## Package layout instead of Cargo features
 
