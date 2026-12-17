@@ -6,7 +6,7 @@
 
 XML Sitemap and Sitemap Index (Sitemaps 0.9) builder and HTTP responses for Laravel for Go. Build Sitemaps 0.9 `<urlset>` and `<sitemapindex>` XML documents with XSD-compatible `<lastmod>`, optional `hreflang` alternates (`xmlns:xhtml`, added only when alternates are present; strict XSD validation of extended output requires an XHTML element declaration alongside the base Sitemaps 0.9 XSD), and protocol limit checks. Callers are responsible for ensuring `<loc>` URLs belong to the sitemap's serving host and path scope as required by the Sitemaps 0.9 protocol.
 
-The root `sitemap` package uses only the Go standard library and builds on 32-bit `GOARCH=386`. The `laravelsitemap` subpackage returns Laravel for Go v0.3.0 `*web.Response` values.
+The root `sitemap` package uses only the Go standard library and builds on 32-bit `GOARCH=386`. The `laravelsitemap` subpackage returns Laravel for Go v0.4.0 `*web.Response` values.
 
 ## Quick start
 
@@ -68,10 +68,10 @@ Read [Getting started](docs/getting-started.md), the [cookbook](docs/cookbook.md
 <!-- kit:compatibility -->
 | Module | Framework | Lowest supported | Latest tested | Go |
 | --- | --- | --- | --- | --- |
-| `github.com/bowerbird-si/laravel-go-sitemap` | `go.laravel.com` v0.3.0 | v0.3.0 | v0.3.0 | 1.27 |
+| `github.com/bowerbird-si/laravel-go-sitemap` | `go.laravel.com` v0.4.0 | v0.4.0 | v0.4.0 | 1.27 |
 <!-- /kit:compatibility -->
 
-The root `sitemap` package builds and passes tests on 32-bit `GOARCH=386`. The `laravelsitemap` adapter targets 64-bit platforms because `go.laravel.com` v0.3.0's `pagination` package overflows 32-bit `int`.
+The root `sitemap` package builds and passes tests on 32-bit `GOARCH=386`. The `laravelsitemap` adapter targets 64-bit platforms because `go.laravel.com` v0.4.0's `pagination` package overflows 32-bit `int`.
 
 <!-- kit:counts -->
 19 tests (counted by `kit readme`)

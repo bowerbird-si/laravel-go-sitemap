@@ -4,7 +4,7 @@ Install the module, build a validated Sitemaps 0.9 `<urlset>` or `<sitemapindex>
 
 ## Install
 
-Use Go 1.27 or later with Laravel for Go v0.3.0.
+Use Go 1.27 or later with Laravel for Go v0.4.0.
 
 ```shellscript
 go get github.com/bowerbird-si/laravel-go-sitemap
