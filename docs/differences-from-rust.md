@@ -7,7 +7,7 @@
 In Rust, `laravel-rust-sitemap` gates HTTP response helpers behind the default `laravel` Cargo feature. In Go, the module splits into two packages:
 
 - `github.com/bowerbird-si/laravel-go-sitemap` (`package sitemap`): framework-free core with zero external dependencies, tested on 32-bit `GOARCH=386`.
-- `github.com/bowerbird-si/laravel-go-sitemap/laravelsitemap` (`package laravelsitemap`): Laravel for Go v0.3.0 `*web.Response` helpers (`Response`, `ResponseWithCacheControl`, `IndexResponse`, `IndexResponseWithCacheControl`), targeting 64-bit platforms because `go.laravel.com` v0.3.0's `pagination` package overflows 32-bit `int`.
+- `github.com/bowerbird-si/laravel-go-sitemap/laravelsitemap` (`package laravelsitemap`): Laravel for Go v0.7.0 `*web.Response` helpers (`Response`, `ResponseWithCacheControl`, `IndexResponse`, `IndexResponseWithCacheControl`), targeting 64-bit platforms because `go.laravel.com` v0.7.0's `pagination` package overflows 32-bit `int`.
 
 ## Go type names and `float64` priority
 
